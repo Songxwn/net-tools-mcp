@@ -109,6 +109,34 @@ func registerTools(server *mcp.Server) {
 		Description: "查询本机出口公网 IP 及归属。先请求 ip.me，失败或没有归属时并行尝试 ip.sb、ipinfo.io、ipwho.is、ifconfig.co、ident.me、ip-api.com，并按该优先级取结果。10 秒内必定返回。传入 ip 时查询该地址的归属。",
 		Annotations: hints,
 	}, ipMeTool)
+
+	mcp.AddTool(server, &mcp.Tool{
+		Name:        "ping_pe",
+		Title:       "ping.pe 全球 Ping",
+		Description: "通过 ping.pe 从全球 170+ 节点同时 Ping 目标主机或 IP，返回整体可达性、按地区汇总以及节点丢包率和时延，可用 filter 按地区或运营商关键词过滤节点。",
+		Annotations: hints,
+	}, pingPePingTool)
+
+	mcp.AddTool(server, &mcp.Tool{
+		Name:        "tcp_pe",
+		Title:       "ping.pe 全球 TCP 端口检测",
+		Description: "通过 ping.pe 从全球 170+ 节点测试目标主机 TCP 端口的连通性，返回成功/失败节点数量及建连时延，可用 filter 按地区或运营商关键词过滤节点。",
+		Annotations: hints,
+	}, pingPeTCPTool)
+
+	mcp.AddTool(server, &mcp.Tool{
+		Name:        "dig_pe",
+		Title:       "ping.pe 全球 DNS 解析",
+		Description: "通过 ping.pe 从全球 170+ 节点执行 DNS 查询，按相同结果分组统计，用于检查各地解析一致性。支持 A、AAAA、CNAME、TXT、MX、NS、PTR、CAA、SOA 记录和自定义 IPv4 DNS 服务器。",
+		Annotations: hints,
+	}, pingPeDNSTool)
+
+	mcp.AddTool(server, &mcp.Tool{
+		Name:        "mtr_pe",
+		Title:       "ping.pe 全球 MTR 路由追踪",
+		Description: "通过 ping.pe 从全球节点执行 MTR 路由追踪并返回报告文本。速度较慢，建议用 filter 指定地区或运营商关键词（如 CN,HK），并适当增大 wait_sec。",
+		Annotations: hints,
+	}, pingPeMTRTool)
 }
 
 func boolPtr(v bool) *bool { return &v }
