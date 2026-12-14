@@ -55,11 +55,14 @@ func main() {
 }
 
 func serveHTTP(server *mcp.Server, addr string) error {
+	// 无状态模式：不签发 Mcp-Session-Id，GET/DELETE 直接返回 405。
+	// 这样不存在会话空闲过期、服务重启后 404 Session terminated，
+	// 客户端也不会再挂一条空闲的 GET SSE 流被读超时反复掐断。
 	mcpHandler := mcp.NewStreamableHTTPHandler(func(*http.Request) *mcp.Server {
 		return server
 	}, &mcp.StreamableHTTPOptions{
-		SessionTimeout: 30 * time.Minute,
-		Logger:         slog.New(slog.NewTextHandler(os.Stderr, nil)),
+		Stateless: true,
+		Logger:    slog.New(slog.NewTextHandler(os.Stderr, nil)),
 	})
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {

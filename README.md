@@ -43,6 +43,15 @@
 
 标准输出只用于 MCP 协议。服务不会把日志写到 stdout。
 
+## 在 LangBot 里启用
+
+远程 MCP 填写 `http://<主机>:18421/mcp`，并把表单里的超时调大：
+
+- `超时`（`timeout`）：设为 `60`。LangBot 把它同时用作 httpx 的 connect/read 超时，而服务端要等工具执行完才写出响应；后端默认 10 秒短于 `ping` 最坏 22 秒和 `ip_me` 10 秒，工具调用会被客户端超时拆掉整个会话。
+- `工具调用超时`（`tool_call_timeout_sec`）：保持 `300`。
+
+HTTP 传输采用无状态 Streamable HTTP，不维护会话；如果连接一直显示失败，先确认容器已健康再点一次"测试"重新建立连接。
+
 ## 容器部署
 
 推送到 `main` 或打 `v*` 标签后，GitHub Actions 会构建 Linux amd64 / arm64 镜像并推到 GHCR：
