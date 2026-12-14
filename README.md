@@ -35,7 +35,7 @@
 {
   "mcpServers": {
     "net-tools": {
-      "command": "C:\\path\\to\\net-tools-mcp_v0.1.0_windows_amd64.exe"
+      "command": "C:\\path\\to\\net-tools-mcp_v0.2.0_windows_amd64.exe"
     }
   }
 }
