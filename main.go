@@ -137,6 +137,13 @@ func registerTools(server *mcp.Server) {
 		Description: "通过 ping.pe 从全球节点执行 MTR 路由追踪并返回报告文本。速度较慢，建议用 filter 指定地区或运营商关键词（如 CN,HK），并适当增大 wait_sec。",
 		Annotations: hints,
 	}, pingPeMTRTool)
+
+	mcp.AddTool(server, &mcp.Tool{
+		Name:        "bgp_pe",
+		Title:       "ping.pe BGP 路由查询",
+		Description: "通过 ping.pe 实时 BGP 路由查询，支持 IP、CIDR 网段或域名，汇总 ping.pe 路由器和 RIPE RIS 路由收集器看到的通告前缀、起源 AS、AS Path 和 Communities，可用于排查路由、多线接入和劫持。可用 source 选择数据源，filter 按地区或运营商关键词过滤节点。",
+		Annotations: hints,
+	}, pingPeBGPTool)
 }
 
 func boolPtr(v bool) *bool { return &v }

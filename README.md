@@ -4,7 +4,7 @@
 
 - `ping`：执行系统 `ping`，解析主机名对应的 IP，并返回是否可达和往返时延。
 - `ip_me`：以 `curl https://ip.me` 的方式获取本机出口公网 IP，再读取 [ip.me](https://ip.me/) 页面上的国家、城市、组织、ISP 和 ASN。传入 `ip` 时查询指定地址的归属。
-- `ping_pe`、`tcp_pe`、`dig_pe`、`mtr_pe`：调用 [ping.pe](https://ping.pe/) 从全球 170+ 节点做多地点 Ping、TCP 端口连通性检测、DNS 解析一致性查询和 MTR 路由追踪。
+- `ping_pe`、`tcp_pe`、`dig_pe`、`mtr_pe`、`bgp_pe`：调用 [ping.pe](https://ping.pe/) 做多地点 Ping、TCP 端口连通性检测、DNS 解析一致性查询、MTR 路由追踪和实时 BGP 路由查询。
 
 请从 GitHub Release 下载对应系统的二进制，不要在本机执行 `go build`。
 
@@ -78,6 +78,18 @@
 
 MTR 较慢，只返回最先完成且匹配 `filter` 的节点报告文本。
 
+### bgp_pe
+
+| 参数 | 说明 |
+| --- | --- |
+| `host` | 要查询的 IP、CIDR 网段（如 `8.8.8.0/24`）或域名 |
+| `source` | 可选，`all`（默认，ping.pe 路由器加 RIPE RIS）、`pingpe`、`ripe` |
+| `filter` | 可选，按路由节点 ID、地区或运营商关键词过滤，如 `US,Hurricane,NTT` |
+| `limit` | 可选，路由明细上限 1–200，默认 30 |
+| `wait_sec` | 可选，等待结果的最长秒数 5–40，默认 15 |
+
+实时查询各路由节点看到的 BGP 路由：通告前缀、起源 AS、AS Path、Communities，并按“前缀 + 起源 AS”汇总节点数。失败或未返回路由的节点会附带原因（如 `Network not found`）。
+
 ## 在 Cursor 里启用
 
 从 [Releases](https://github.com/Songxwn/net-tools-mcp/releases) 下载 Windows 可执行文件后，写入 MCP 配置：
@@ -86,7 +98,7 @@ MTR 较慢，只返回最先完成且匹配 `filter` 的节点报告文本。
 {
   "mcpServers": {
     "net-tools": {
-      "command": "C:\\path\\to\\net-tools-mcp_v0.3.0_windows_amd64.exe"
+      "command": "C:\\path\\to\\net-tools-mcp_v0.4.0_windows_amd64.exe"
     }
   }
 }
