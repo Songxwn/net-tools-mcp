@@ -98,7 +98,7 @@ MTR 较慢，只返回最先完成且匹配 `filter` 的节点报告文本。
 {
   "mcpServers": {
     "net-tools": {
-      "command": "C:\\path\\to\\net-tools-mcp_v0.4.0_windows_amd64.exe"
+      "command": "C:\\path\\to\\net-tools-mcp_v0.4.1_windows_amd64.exe"
     }
   }
 }

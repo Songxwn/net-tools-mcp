@@ -138,7 +138,13 @@ func parsePingPeBGPResultCell(raw string) (prefix, originASN, originName, regist
 	if cm := pingPeBGPCommRe.FindStringSubmatch(raw); cm != nil {
 		txt := cleanPingPeInlineHTML(cm[1])
 		if txt != "" && !strings.EqualFold(txt, "none") {
-			communities = strings.Fields(txt)
+			seen := make(map[string]bool)
+			for _, c := range strings.Fields(txt) {
+				if !seen[c] {
+					seen[c] = true
+					communities = append(communities, c)
+				}
+			}
 		}
 	}
 	ok = true

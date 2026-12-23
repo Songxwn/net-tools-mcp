@@ -26,7 +26,7 @@ Route 8.8.8.0/24 announced by <a target='_blank' href='https://records.ping.pe/A
 <div style='line-height:14px;'>
 <div style='margin-bottom:3px;'>Communities:</div>
 <div style='max-width:100%; overflow-wrap:anywhere; word-break:break-word;'>
-1299:4000 1299:25000 1299:55000
+1299:4000 1299:25000 1299:55000 1299:4000
 </div>
 </div>
 </span>`
