@@ -77,7 +77,7 @@ const bgpLookupTarget = "8.8.8.0\/24";
 const tokens = {"US_CA_999":{"token":"abc","timestamp":1798001748},"JP_20":{"token":"def","timestamp":1798001749}};
 const ripeBgpLookupTarget = "8.8.8.0\/24";
 const ripeBgpLookupToken = "ripertoken";
-const url = `/ajax_getRipeBgpLookupResult.php?query=${encodeURIComponent(ripeBgpLookupTarget)}&token=${ripeBgpLookupToken}&timestamp=1798001748&show_all=`;
+const url = "/ajax_getRipeBgpLookupResult.php?query=x&token=y&timestamp=1798001748&show_all=";
 </script>
 <tr id='bgp-US_CA_999-tr'><td id='bgp-US_CA_999-location'><a href='#'>USA, CA, Los Angeles</a></td><td id='bgp-US_CA_999-provider'>AS1299 Arelion</td></tr>
 <tr id='bgp-JP_20-tr'><td id='bgp-JP_20-location'><a href='#'>Japan, Tokyo</a></td><td id='bgp-JP_20-provider'>AS2914 NTT</td></tr>`
